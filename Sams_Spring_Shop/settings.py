@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-&dg%ihuyemj_l6*jj&^qadcz^xt*m8tzqsc_4r3*i1y)4fks27
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['TheWalkingMasterPlan.pythonanywhere.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
