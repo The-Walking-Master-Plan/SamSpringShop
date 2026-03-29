@@ -1,0 +1,178 @@
+{% load humanize %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sam's Spring Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #fcfcfc;">
+
+    <div style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://i.pinimg.com/736x/05/c4/46/05c446b2e3a66227b8eba523ca5fc1ad.jpg'); 
+    background-size: cover; background-position: center; padding: 140px 20px; text-align: center; color: white; 
+    box-shadow: inset 0 0 100px rgba(11, 11, 11, 0.616);">
+        <h1 style="font-size: 4rem; text-shadow: 2px 2px 20px rgba(0,0,0,0.8); 
+        font-family: 'Arial'; margin: 0;">Sam's Spring Shop</h1>
+        <p style="font-size: 1.4rem; text-shadow: 1px 1px 10px rgba(0,0,0,0.5); 
+        margin-top: 15px; font-style: italic;">Điểm nhấn nhỏ, phong cách lớn.</p>
+    </div>
+
+    <div style="background-color: #0d6f96; display: flex; justify-content: center; 
+    align-items: center; gap: 20px; padding: 12px 20px; position: sticky; top: 0; z-index: 1000;">
+        <a href="{% url 'index' %}" style="color: white; text-decoration: none; font-weight: bold;">TRANG CHỦ</a>
+        <a href="/?loai=Vòng tay hạt cườm và pha lê" style="color: white; text-decoration: none; 
+        font-weight: bold;">VÒNG TAY HẠT CƯỜM</a>
+        <a href="/?loai=Vòng tay thủ công" style="color: white; text-decoration: none; 
+        font-weight: bold;">VÒNG TAY MACRAME</a>
+
+        <form action="{% url 'index' %}" method="GET" style="display: flex; align-items: center; margin: 0 10px;">
+            <input type="text" name="q" placeholder="Tìm sản phẩm..."
+                style="padding: 6px 15px; border-radius: 20px 0 0 20px; border: none; outline: none; width: 150px;">
+            <button type="submit" style="padding: 6px 15px; border: none; background: #183043; 
+            color: white; cursor: pointer;">🔍</button>
+            <div style="position: relative; margin-left: 2px; background: #183043; padding: 6px 10px; 
+            border-radius: 0 20px 20px 0; cursor: pointer; color: white;"
+                onclick="document.getElementById('filter-box').style.display = document.getElementById('filter-box').style.display === 'none' ? 'block' : 'none'">
+                <span>⏳</span>
+                <div id="filter-box"
+                    style="display: none; position: absolute; 
+                top: 40px; right: 0; background: white; color: #333; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-radius: 8px; width: 180px; padding: 10px; z-index: 1001;">
+                    <a href="?sort=asc" style="display: block; padding: 8px; 
+                    text-decoration: none; color: #333; font-size: 0.9rem;">Giá: Thấp đến cao</a>
+                    <hr style="margin: 5px 0; opacity: 0.2;">
+                    <a href="?sort=desc" style="display: block; padding: 8px; 
+                    text-decoration: none; color: #333; font-size: 0.9rem;">Giá: Cao đến thấp</a>
+                    <hr style="margin: 5px 0; opacity: 0.2;">
+                    <a href="?sort=new" style="display: block; padding: 8px; 
+                    text-decoration: none; color: #333; font-size: 0.9rem;">Sản phẩm mới nhất</a>
+                </div>
+            </div>
+        </form>
+
+        <div style="display: flex; align-items: center; gap: 15px;">
+            {% if user.is_authenticated %}
+            <span style="color: white; font-size: 0.9rem;">
+                Chào, <a href="{% url 'profile' %}" style="color: white; 
+            text-decoration: none; font-weight: bold; border-bottom: 1px dashed white;">{{ user.username }}</a>
+            </span>
+            <a href="{% url 'order_history' %}" style="color: white; 
+        text-decoration: none; font-size: 0.85rem;">📦 Lịch sử mua hàng</a>
+            <a href="{% url 'change_password' %}"
+                style="color: white; 
+        text-decoration: none; font-size: 0.85rem; padding: 3px 10px; border: 1px solid white; border-radius: 15px;">Đổi mật khẩu</a>
+            <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0;">
+                {% csrf_token %}
+                <button type="submit" style="color: #0d6f96; background: white; 
+            padding: 5px 15px; border-radius: 20px; border: none; font-weight: bold; cursor: pointer;">Đăng
+                    xuất</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" style="color: white; 
+        text-decoration: none; font-weight: bold;">Đăng nhập</a>
+            <a href="{% url 'register' %}" style="color: #0d6f96; background: white; padding: 5px 15px; 
+        border-radius: 20px; text-decoration: none; font-weight: bold;">Đăng ký</a>
+            {% endif %}
+
+            <a href="{% url 'view_cart' %}" style="text-decoration: none; 
+            color: white; position: relative; display: flex; align-items: center;">
+                <span style="font-size: 1.3rem;">🛒</span>
+                <span style="position: absolute; top: -8px; right: -10px; background: #ff4757; color: white; 
+                border-radius: 50%; padding: 2px 6px; font-size: 0.7rem;">
+                    {{ request.session.cart|length|default:0 }}
+                </span>
+            </a>
+
+            <a href="{% url 'notifications' %}" style="text-decoration: none; color: white; 
+            position: relative; display: flex; align-items: center; margin-left: 5px;">
+                <span style="font-size: 1.4rem;">🔔</span>
+                {% if messages %}
+                <span style="position: absolute; top: -8px; right: -10px; background: #ff4757; 
+                color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; font-weight: bold;">1</span>
+                {% else %}
+                <span style="position: absolute; top: -8px; right: -10px; background: #777; 
+                color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; font-weight: bold;">0</span>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+
+    {% if not request.GET.q and not request.GET.loai and not request.GET.sort and request.path == '/' %}
+    <div style="max-width: 1600px; margin: 20px auto; background: white; border-radius: 15px; overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; align-items: center;">
+
+        <div style="flex: 3; height: 300px;">
+            <img src="https://i.pinimg.com/736x/80/6f/1a/806f1a5277c063ba2ee3e36395c12910.jpg"
+                style="width: 100%; height: 100%; object-fit: cover;" alt="Sam's Spring Shop Concept">
+        </div>
+        <div style="flex: 7; padding: 40px; text-align: center;">
+            <h2 style="color: #183043; margin-bottom: 15px; font-size: 2.5rem;">Chào mừng bạn đến với Sam's Spring Shop!
+            </h2>
+            <p style="font-size: 1.3rem; color: #555; line-height: 1.0; font-style: italic; margin: 0;">
+                Tại đây, chúng mình tin rằng mỗi món phụ kiện không chỉ là trang sức, mà còn là một câu chuyện riêng
+                biệt của người sở hữu.
+                <br><br> Được ra đời từ niềm đam mê với nghệ thuật thủ công, Sam's Spring Shop chuyên cung cấp các dòng
+                <strong style="color: #0d6f96;">Vòng tay Macrame</strong> tinh tế và
+                <strong style="color: #0d6f96;">Vòng tay hạt cườm</strong> lung linh.
+                <br><br> Mỗi sản phẩm đều được chúng mình gửi gắm sự tỉ mỉ, sáng tạo và tình yêu, nhằm mang lại
+                <strong style="color: #183043;">điểm nhấn nhỏ</strong> nhưng tạo nên
+                <strong style="color: #183043;">phong cách lớn</strong> cho bạn.
+                <br><br> Hãy cùng Sam khám phá nét đẹp độc bản ngày hôm nay!
+            </p>
+        </div>
+    </div>{% endif %}
+
+
+    {% block content %}{% endblock %}
+
+    <footer style="background-color: #183043; color: white; padding: 60px 20px; margin-top: 80px; 
+        border-top: 5px solid #0d6f96;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px;">
+
+            <div style="flex: 40%; min-width: 300px; padding-right: 20px;">
+                <h1
+                    style="color: #eee; font-size: 2rem; margin-bottom: 20px; font-family: 'Arial'; text-align: center;">
+                    Sam's Spring Shop</h1>
+                <p style="font-size: 1.5rem; line-height: 1.8; color: #ccc; text-align: justify; text-align: center;">
+                    Điểm nhấn nhỏ, phong cách lớn. Chúng mình chuyên cung cấp các dòng vòng tay thủ công Macrame và hạt
+                    cườm được thiết kế riêng, mang lại vẻ đẹp độc bản cho bạn.
+                </p>
+            </div>
+
+            <div style="flex: 60%; min-width: 300px; display: flex; flex-wrap: wrap; gap: 30px;">
+
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <h2 style="color: #eee; margin-bottom: 15px; font-size: 1.2rem;">THÔNG TIN LIÊN HỆ</h2>
+                    <p style="color: #eee; margin: 8px 0;">Hotline: 0974 656 809</p>
+                    <p style="color: #eee; margin: 8px 0;">Email: samsamnguyenle@gmail.com</p>
+                </div>
+
+                <div style="flex: 1.5; min-width: 250px; text-align: center;">
+                    <h2 style="color: #eee; margin-bottom: 15px; font-size: 1.2rem;">LIÊN HỆ VỚI SAM</h2>
+                    <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 10px;">Để lại Email để nhận thông báo về bộ
+                        sưu tập mới nhất:</p>
+                    <form style="display: flex; gap: 0;">
+                        <input type="email" placeholder="Email của bạn..."
+                            style="padding: 10px 15px; border: none; border-radius: 5px 0 0 5px; outline: none; width: 100%;">
+                        <button type="button" style="background-color: #0d6f96; color: white; border: none; padding: 10px 20px; 
+                            border-radius: 0 5px 5px 0; cursor: pointer; font-weight: bold; transition: 0.3s;">
+                            GỬI
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 40px 0 20px 0;">
+        <p style="font-size: 0.8rem; color: #777; text-align: center;">&copy; 2026 Sam's Spring Shop. All rights
+            reserved.</p>
+    </footer>
+
+</body>
+
+</html>

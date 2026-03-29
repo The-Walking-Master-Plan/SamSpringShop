@@ -1,0 +1,51 @@
+{% extends 'store/base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; padding: 30px; background: white; 
+border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2 style="color: #0d6f96; text-align: center; margin-bottom: 25px;">🚚 Thông tin giao hàng</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold;">Họ và tên:</label>
+            <input type="text" name="full_name" value="{{ user_info.full_name }}" required
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-top: 5px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold;">Số điện thoại:</label>
+            <input type="text" name="phone" value="{{ user_info.phone }}" required
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-top: 5px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="font-weight: bold;">Địa chỉ nhận hàng:</label>
+            <textarea name="address" required
+                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-top: 5px; height: 80px;">{{ user_info.address }}</textarea>
+        </div>
+
+        <div
+            style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #0d6f96;">
+            <p style="margin: 0; font-size: 1.1rem;">Tổng cộng thanh toán:</p>
+            <strong style="font-size: 1.4rem; color: #ff4757;">{{ total|intcomma }} VNĐ</strong>
+        </div>
+
+        <div style="margin-bottom: 20px; font-size: 0.9rem; color: #555;">
+            <input type="radio" checked disabled> <strong>Thanh toán khi nhận hàng (COD)</strong>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 15px; background: #0d6f96; color: white; 
+                border: none; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+            XÁC NHẬN ĐẶT HÀNG
+        </button>
+
+        <p style="text-align: center; margin-top: 15px;">
+            <a href="{% url 'view_cart' %}" style="color: #666; text-decoration: none; font-size: 0.9rem;">← Quay lại
+                giỏ hàng</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

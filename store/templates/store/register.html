@@ -1,0 +1,41 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<div style="max-width: 450px; margin: 50px auto; padding: 40px; 
+background: #fff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #183043; margin-bottom: 30px;">
+        Tạo tài khoản mới</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: 600; display: block; 
+                margin-bottom: 8px;">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <p style="color: #ff4757; font-size: 0.85rem; 
+                    margin-top: 5px;">{{ field.errors.0 }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" style="width: 100%; padding: 12px; background: #0d6f96; 
+        color: #fff; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; 
+        margin-top: 10px;">ĐĂNG KÝ</button>
+    </form>
+    <div style="text-align: center; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+        <span style="color: #666;">Đã có tài khoản?</span>
+        <a href="{% url 'login' %}" style="color: #0d6f96; text-decoration: none; font-weight: bold;">Đăng nhập ngay</a>
+    </div>
+</div>
+
+<style>
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+</style>
+
+{% endblock %}

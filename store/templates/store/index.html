@@ -1,0 +1,52 @@
+{% extends 'store/base.html' %}
+{% block is_home %}true{% endblock %}
+{% load humanize %}
+{% block content %}
+
+{% if request.GET.loai %}
+<h2 style="text-align: center; color: #183043; margin-top: 30px;">Danh mục: {{ request.GET.loai }}</h2>
+{% elif request.GET.q %}
+<h2 style="text-align: center; color: #183043; margin-top: 30px;">Kết quả tìm kiếm cho: "{{ request.GET.q }}"</h2>
+{% endif %}
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 40px 20px;">
+    {% for p in products %}
+    <div style="border: 1px solid #eee; border-radius: 15px; width: 280px; padding: 15px; 
+                text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); background: #fff; 
+                transition: transform 0.3s, box-shadow 0.3s;"
+        onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.1)';"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.05)';">
+        <a href="{% url 'detail' p.id %}" style="text-decoration: none; color: inherit;">
+            <div style="overflow: hidden; border-radius: 10px; height: 250px;">
+                <img src="{{ p.pic.url }}"
+                    style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;"
+                    onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1)';">
+            </div>
+            <h3 style="margin: 15px 0; color: #333; font-size: 1.1rem; 
+            height: 2.4em; overflow: hidden;">{{ p.ten_pro }}</h3>
+        </a>
+        <p style="color: #0d6f96; font-size: 1.2rem; font-weight: bold; 
+        margin-bottom: 15px;">{{ p.gia_tien|intcomma }} VNĐ</p>
+
+        <div style="display: flex; gap: 10px; justify-content: center;">
+            <a href="{% url 'detail' p.id %}" style="text-decoration: none; flex: 1;">
+                <button style="background: #183043; color: white; border: none; 
+                padding: 10px; border-radius: 20px; cursor: pointer; font-weight: bold; 
+                width: 100%; font-size: 0.8rem;">XEM TIN</button>
+            </a>
+            <a href="{% url 'add_to_cart' p.id %}" style="text-decoration: none; flex: 1;">
+                <button style="background: #ff4757; color: white; border: none; 
+                padding: 10px; border-radius: 20px; cursor: pointer; font-weight: bold; 
+                width: 100%; font-size: 0.8rem;">+ GIỎ</button>
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div style="text-align: center; padding: 100px;">
+        <p style="font-size: 1.2rem; color: #999;">Hic, hiện chưa có sản phẩm nào khớp với yêu cầu của bạn!</p>
+        <a href="{% url 'index' %}" style="color: #0d6f96;">Xem tất cả sản phẩm</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

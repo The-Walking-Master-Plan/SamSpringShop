@@ -1,0 +1,48 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">📦 Lịch sử đặt hàng của bạn</h2>
+    {% if orders %}
+    {% for order in orders %}
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between">
+            <span>Ngày đặt: {{ order.created_at|date:"d/m/Y H:i" }}</span>
+            <strong>Tổng: {{ order.total_price|floatformat:0 }}đ</strong>
+            <button class="btn btn-sm btn-info text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#order-{{ order.id }}">
+                Xem chi tiết món
+            </button>
+        </div>
+        <div class="collapse" id="order-{{ order.id }}">
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Tên sản phẩm</th>
+                            <th class="text-center">SL</th>
+                            <th class="text-end">Đơn giá</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items.all %}
+                        <tr>
+                            <td>{{ item.product.ten_pro }}</td>
+                            <td class="text-center">x{{ item.quantity }}</td>
+                            <td class="text-end">{{ item.price|floatformat:0 }}đ</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center">Không tìm thấy món hàng nào (đơn cũ)</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>Bạn chưa có đơn hàng nào.</p>
+    {% endif %}
+</div>
+{% endblock %}

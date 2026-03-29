@@ -1,0 +1,50 @@
+{% extends 'store/base.html' %}
+{% block content %}
+
+<div
+    style="max-width: 450px; margin: 50px auto; padding: 40px; background: #fff; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #183043; margin-bottom: 30px;">Đăng nhập</h2>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div
+        style="color: #d9534f; background: #f2dede; border: 1px solid #ebccd1; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 0.95rem;">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: 600; display: block; margin-bottom: 8px;">Tên đăng nhập</label>
+            <input type="text" name="username" required
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 20px;">
+            <label style="font-weight: 600; display: block; margin-bottom: 8px;">Mật khẩu</label>
+            <input type="password" name="password" required
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box;">
+        </div>
+
+        <button type="submit"
+            style="width: 100%; padding: 14px; background: #0d6f96; color: #fff; border: none; border-radius: 30px; font-weight: bold; cursor: pointer;">
+            ĐĂNG NHẬP
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'reset_password' %}"
+            style="color: #0d6f96; text-decoration: none; font-size: 1.0rem; font-style: italic;">
+            Quên mật khẩu?
+        </a>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+        <span style="color: #666;">Chưa có tài khoản?</span>
+        <a href="{% url 'register' %}" style="color: #0d6f96; text-decoration: none; font-weight: bold;">Đăng ký tại
+            đây</a>
+    </div>
+</div>
+
+{% endblock %}

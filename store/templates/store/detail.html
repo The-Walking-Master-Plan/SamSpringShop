@@ -1,0 +1,98 @@
+{% extends 'store/base.html' %}
+{% load humanize %}
+{% block content %}
+
+<div style="max-width: 1400px; margin: 50px auto; display: flex; 
+gap: 50px; padding: 20px; background: #fff; border-radius: 20px; 
+box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+    <div style="flex: 1;">
+        <img src="{{ product.pic.url }}" style="width: 100%; 
+        border-radius: 15px; object-fit: cover; 
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 20px;">
+        <h1 style="font-size: 2.5rem; color: #333; margin-bottom: 5px; 
+        margin-top: 0;">{{ product.ten_pro }}</h1>
+        <p style="font-size: 1.8rem; color: #0d6f96; font-weight: bold; 
+        margin: 5px 0 15px 0;">{{ product.gia_tien|intcomma }} VNĐ</p>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
+        <p style="white-space: pre-line; font-size: 1.1rem; color: #666; 
+        line-height: 1.2; margin-top: 7px;">{{ product.mo_ta }}</p>
+
+        <a href="{% url 'add_to_cart' product.id %}" style="text-decoration: none; 
+        margin-top: 20px; display: block;">
+            <button
+                style="background: #183043; color: white; border: none; 
+            padding: 12px 30px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 1.1rem; width: 100%;">
+                🛒 THÊM VÀO GIỎ HÀNG
+            </button>
+        </a>
+    </div>
+</div>
+
+<div style="max-width: 1400px; margin: 30px auto; padding: 30px; 
+background: #f9f9f9; border-radius: 15px;">
+    <h3 style="color: #183043; border-bottom: 2px solid #0d6f96; 
+    padding-bottom: 10px; margin-bottom: 20px;">Bình luận về sản phẩm</h3>
+
+    <div style="margin-bottom: 30px;">
+        {% for comment in comments %}
+        <div style="background: white; padding: 15px; 
+            border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            <strong style="color: #0d6f96;">{{ comment.name }}</strong>
+            <small style="color: #999; font-size: 0.8rem;"> - {{ comment.created_at|date:"d/m/Y H:i" }}</small>
+            <p style="margin-top: 5px; color: #555;">{{ comment.content }}</p>
+        </div>
+        {% empty %}
+        <p style="color: #999;">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
+        {% endfor %}
+    </div>
+
+    <form method="POST" style="display: flex; flex-direction: column; 
+    gap: 15px; background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #eee;">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Tên của bạn"
+            value="{% if user.is_authenticated %}{{ user.username }}{% endif %}" {% if user.is_authenticated %}readonly
+            style="background: #eeeeee; cursor: not-allowed;" {% endif %} required
+            style="padding: 12px; border-radius: 5px; border: 1px solid #ddd; outline: none; width: 100%;">
+        <textarea name="content" placeholder="Nội dung bình luận..." required style="padding: 12px; 
+        border-radius: 5px; border: 1px solid #ddd; height: 100px; outline: none;"></textarea>
+        <button type="submit" style="background: #183043; color: white; border: none; padding: 12px; 
+        border-radius: 5px; cursor: pointer; font-weight: bold; width: 200px; align-self: flex-start;">GỬI BÌNH
+            LUẬN</button>
+    </form>
+</div>
+
+<div style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+    <h2 style="text-align: center; margin-top: 60px; color: #333;">Sản phẩm tương tự</h2>
+    <div style="display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin-top: 20px;">
+        {% for p in related_products %}
+        <div style="width: 280px; text-align: center; border: 1px solid #eee; 
+            padding: 15px; border-radius: 15px; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <a href="{% url 'detail' p.id %}" style="text-decoration: none; color: inherit;">
+                <img src="{{ p.pic.url }}" style="width: 100%; height: 250px; 
+                    object-fit: cover; border-radius: 10px;">
+                <h3 style="margin: 15px 0; font-size: 1.1rem;">{{ p.ten_pro }}</h3>
+                <p style="color: #0d6f96; font-weight: bold;">{{ p.gia_tien|intcomma }} VNĐ</p>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2 style="text-align: center; margin-top: 60px; color: #333;">Bạn đã xem gần đây</h2>
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; 
+    margin-top: 20px; margin-bottom: 50px;">
+        {% for p in viewed_products %}
+        <div style="width: 180px; text-align: center; opacity: 0.8;">
+            <a href="{% url 'detail' p.id %}" style="text-decoration: none; color: inherit;">
+                <img src="{{ p.pic.url }}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 10px;">
+                <p style="font-size: 0.9rem; margin-top: 10px;">{{ p.ten_pro }}</p>
+            </a>
+        </div>
+        {% empty %}
+        <p style="color: #999;">Chưa có sản phẩm nào được xem trước đó.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

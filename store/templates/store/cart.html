@@ -1,0 +1,78 @@
+{% extends 'store/base.html' %}
+{% load humanize %}
+
+{% block content %}
+<div style="max-width: 1100px; margin: 50px auto; padding: 30px; 
+background: white; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+    <h2 style="border-bottom: 2px solid #0d6f96; padding-bottom: 15px; color: #183043;">
+        Giỏ hàng của bạn</h2>
+
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr style="background: #f8f9fa; text-align: left; border-bottom: 2px solid #eee;">
+                <th style="padding: 15px;">Sản phẩm</th>
+                <th style="text-align: center;">Số lượng</th>
+                <th style="text-align: center;">Giá</th>
+                <th style="text-align: right; padding-right: 20px;">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 15px; display: flex; align-items: center; gap: 15px;">
+                    <img src="{{ item.product.pic.url }}" style="width: 70px; height: 70px; 
+                    object-fit: cover; border-radius: 8px;">
+                    <span style="font-weight: 500;">{{ item.product.ten_pro }}</span>
+                </td>
+
+                <td style="padding: 15px; text-align: center;">
+                    <div style="display: inline-flex; align-items: center; 
+                    gap: 12px; background: #f0f0f0; padding: 5px 10px; border-radius: 20px;">
+                        <a href="{% url 'update_cart' item.product.pk 'minus' %}" style="text-decoration: none; 
+                        color: #183043; font-weight: bold; width: 25px; height: 25px; display: flex; 
+                        align-items: center; justify-content: center; background: white; border-radius: 50%; 
+                        box-shadow: 0 1px 3px rgba(0,0,0,0.1);">-</a>
+                        <span style="font-weight: bold;">{{ item.quantity }}</span>
+                        <a href="{% url 'update_cart' item.product.pk 'plus' %}" style="text-decoration: none; 
+                        color: #183043; font-weight: bold; width: 25px; height: 25px; display: flex; 
+                        align-items: center; justify-content: center; background: white; border-radius: 50%; 
+                        box-shadow: 0 1px 3px rgba(0,0,0,0.1);">+</a>
+                    </div>
+                </td>
+
+                <td style="padding: 15px; text-align: center; color: #666;">
+                    {{ item.product.gia_tien|intcomma }} VNĐ
+                </td>
+
+                <td style="padding: 15px; text-align: right; padding-right: 20px;">
+                    <span style="font-weight: bold; color: #0d6f96; margin-right: 15px;">
+                        {{ item.subtotal|intcomma }} VNĐ</span>
+                    <a href="{% url 'remove_from_cart' item.product.pk %}" onclick="return confirm('Xóa sản phẩm này?')"
+                        style="text-decoration: none; font-size: 1.2rem;">🗑️</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if not is_empty %}
+    <div style="text-align: right; margin-top: 30px;">
+        <h3 style="margin-bottom: 20px;">
+            Tổng cộng: <span style="color: #ff4757; font-size: 2rem;">{{ total|intcomma }} VNĐ</span>
+        </h3>
+        <a href="{% url 'checkout' %}" style="text-decoration: none;">
+            <button style="width: 100%; padding: 15px; background: #0d6f96; color: white; 
+            border: none; border-radius: 30px; font-weight: bold; cursor: pointer;">
+                TIẾN HÀNH ĐẶT HÀNG
+            </button>
+        </a>
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 50px;">
+        <p style="font-size: 1.2rem; color: #666;">Giỏ hàng của bạn đang trống. Hãy tiếp tục mua sắm nhé!</p>
+        <a href="{% url 'index' %}" style="color: #0d6f96; font-weight: bold; text-decoration: none;">
+            ← Quay lại cửa hàng
+        </a>
+    </div>
+{% endif %}
+{% endblock %}
